@@ -7,7 +7,7 @@
 local M = {}
 
 local function find_notes_dir()
-  return vim.fs.find(".notes", { type = "directory", upward = true, path = vim.fn.getcwd() })[1]
+  return vim.fs.find(".notes", { upward = true, path = vim.fn.getcwd() })[1]
 end
 
 M.pick = function()
