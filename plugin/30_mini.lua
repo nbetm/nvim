@@ -39,6 +39,7 @@ now(function()
       -- Create `<M-hjkl>` mappings for navigation in Insert and Command modes
       move_with_alt = true,
       option_toggle_prefix = ",",
+      search = true,
     },
     autocommands = {
       basic = true,
@@ -507,13 +508,11 @@ end)
 
 -- Search navigation tweaks (in `later()` so we win against any plugin that
 -- maps n/N during startup):
---  1. Append `zv` so `*`/`#`/`n`/`N` open enough folds to land on the match.
+--  1. Append `zv` so `n`/`N` open enough folds to land on the match.
 --  2. (n/N) Always mean forward/backward regardless of last search direction.
 --     Vim's default has `n` repeat in the search direction. After `?foo` it
 --     goes backwards. `v:searchforward` is 1 after `/`/`*`, 0 after `?`/`#`.
 later(function()
-  vim.keymap.set("n", "*", "*zv")
-  vim.keymap.set("n", "#", "#zv")
   vim.keymap.set(
     { "n", "x" },
     "n",
