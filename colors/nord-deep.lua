@@ -662,6 +662,9 @@ hl("MiniIconsYellow", { fg = p.yellow })
 hl("MiniIndentscopeSymbol", { fg = p.bg3 })
 hl("MiniIndentscopeSymbolOff", { fg = p.red })
 
+-- mini.input
+hl("MiniInputPrompt", { link = "FloatTitle" })
+
 -- mini.jump
 hl("MiniJump", { sp = p.cyan, undercurl = true })
 

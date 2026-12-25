@@ -460,6 +460,8 @@ later(function()
   })
 end)
 
+later(function() require("mini.input").setup() end)
+
 -- Smarter `fFtT` (see `:h f`): works across lines, highlights every match, and
 -- repeats without needing `;`.
 later(function() require("mini.jump").setup() end)
