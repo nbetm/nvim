@@ -38,6 +38,7 @@ now(function()
       windows = true,
       -- Create `<M-hjkl>` mappings for navigation in Insert and Command modes
       move_with_alt = true,
+      option_toggle_prefix = ",",
     },
     autocommands = {
       basic = true,
@@ -245,7 +246,7 @@ now_if_args(function()
   Config.new_autocmd("User", "MiniFilesExplorerOpen", add_marks, "Add bookmarks")
 end)
 
--- Miscellaneous helpers. `\z` zooms the current buffer, `<C-w>0` resizes a
+-- Miscellaneous helpers. `,z` zooms the current buffer, `<C-w>0` resizes a
 -- window to its editable width. The globals exposed below are debug aids, e.g.
 -- `:lua put(stat_summary(bench_time(f, 100)))` times `f` over 100 runs.
 now_if_args(function()
@@ -353,7 +354,7 @@ later(function()
     -- Explicitly opt-in for set of common keys to trigger clue window
     triggers = {
       { mode = { "n", "x" }, keys = "<Leader>" }, -- Leader triggers
-      { mode = "n", keys = "\\" }, -- mini.basics
+      { mode = "n", keys = "," }, -- mini.basics
       { mode = { "n", "x" }, keys = "[" }, -- mini.bracketed
       { mode = { "n", "x" }, keys = "]" },
       { mode = "i", keys = "<C-x>" }, -- Built-in completion
@@ -393,7 +394,7 @@ later(function() require("mini.comment").setup() end)
 later(function() require("mini.cursorword").setup() end)
 
 -- Diff hunks against a reference, by default the Git index. Feeds the developer
--- section of 'mini.statusline'. `gh` applies a hunk, `gH` resets one, `\o`
+-- section of 'mini.statusline'. `gh` applies a hunk, `gH` resets one, `,o`
 -- toggles the overlay.
 --
 -- See also:
@@ -650,20 +651,20 @@ later(function() require("mini.visits").setup() end)
 -- Personal codenotes plugin.
 later(function() require("codenotes").setup() end)
 
--- `\` toggle customizations (runs after mini.basics):
+-- `,` toggle customizations (runs after mini.basics):
 -- - Drop toggles I don't use (cursorline/column, line numbers).
 -- - Rewrite the surviving descs to drop mini.basics' "'option'" single-quotes.
--- - Add `\I` for LSP inlay-hints toggle (lowercase `\i` is ignorecase).
+-- - Add `,I` for LSP inlay-hints toggle (lowercase `,i` is ignorecase).
 later(function()
-  for _, key in ipairs({ "\\C", "\\c", "\\n", "\\r" }) do
+  for _, key in ipairs({ ",C", ",c", ",n", ",r" }) do
     pcall(vim.keymap.del, "n", key)
   end
 
   local descs = {
-    ["\\i"] = "Toggle ignorecase",
-    ["\\l"] = "Toggle listchars",
-    ["\\s"] = "Toggle spell",
-    ["\\w"] = "Toggle wrap",
+    [",i"] = "Toggle ignorecase",
+    [",l"] = "Toggle listchars",
+    [",s"] = "Toggle spell",
+    [",w"] = "Toggle wrap",
   }
   for key, label in pairs(descs) do
     local existing = vim.fn.maparg(key, "n", false, true)
@@ -673,8 +674,15 @@ later(function()
 
   vim.keymap.set(
     "n",
-    "\\I",
+    ",I",
     function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end,
     { desc = "Toggle inlay hints" }
   )
+
+  for _, map in ipairs(vim.api.nvim_get_keymap("n")) do
+    if map.lhs:sub(1, 1) == "," and #map.lhs > 1 then
+      local rhs = map.callback or map.rhs
+      vim.keymap.set("n", "<Leader>t" .. map.lhs:sub(2), rhs, { desc = map.desc, silent = map.silent == 1 })
+    end
+  end
 end)

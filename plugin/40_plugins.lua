@@ -231,7 +231,7 @@ later(function()
     end,
   })
 
-  -- Toggle format-on-save. `\f` flips it globally; `:FormatDisable[!]` /
+  -- Toggle format-on-save. `,f` flips it globally; `:FormatDisable[!]` /
   -- `:FormatEnable` are explicit (`!` scopes to the current buffer).
   vim.api.nvim_create_user_command("FormatDisable", function(args)
     if args.bang then
@@ -305,10 +305,10 @@ local function setup_octo()
   })
 
   -- Move octo's PR-review mappings off `\`. octo binds them via `<localleader>`,
-  -- which defaults to `\` (maplocalleader unset) and collides with the global
-  -- `\` toggles. Rewrite the review groups' `<localleader>` to `<leader>O` so
-  -- they live under the Octo namespace and `\` stays ours. Nav keys (`<CR>`,
-  -- `gf`, `]c`, `<C-*>`) and the non-review groups (issue/repo/...) are left be.
+  -- which defaults to `\` (maplocalleader unset). Rewrite the review groups'
+  -- `<localleader>` to `<leader>O` so they live under the Octo namespace. Nav
+  -- keys (`<CR>`, `gf`, `]c`, `<C-*>`) and the non-review groups
+  -- (issue/repo/...) are left be.
   local octo_maps = require("octo.config").values.mappings
   for _, group in ipairs({ "pull_request", "review_thread", "submit_win", "review_diff", "file_panel" }) do
     for _, m in pairs(octo_maps[group]) do

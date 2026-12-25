@@ -6,7 +6,7 @@
 --
 -- Heads up: 'mini.basics' ships defaults that don't appear here. `gy`/`gp`
 -- (yank/paste system clipboard), `gO`/`go` (empty line above/below), `<C-s>`
--- (save + leave Insert), `\h`/`\w`/`\s`/`\b`/`\c`/`\l`/`\n`/`\r` toggles.
+-- (save + leave Insert), `,h`/`,w`/`,s`/`,b`/`,c`/`,l`/`,n`/`,r` toggles.
 -- Cross-check with `:verbose nmap <key>` before adding new mappings. They are
 -- easy to clobber. See `:h MiniBasics.config.mappings`.
 
@@ -25,7 +25,7 @@ end
 nmap("[p", '<Cmd>exe "iput! " . v:register<CR>', "Paste Above")
 nmap("]p", '<Cmd>exe "iput "  . v:register<CR>', "Paste Below")
 
--- `<Esc>` clears the current search highlight. `\h` from mini.basics still
+-- `<Esc>` clears the current search highlight. `,h` from mini.basics still
 -- toggles `'hlsearch'` globally if you want it off persistently.
 nmap("<Esc>", "<Cmd>noh<CR>", "Clear search highlight")
 
@@ -85,6 +85,7 @@ Config.leader_group_clues = {
   { mode = "n", keys = "<Leader>c", desc = "+Code" },
   { mode = "n", keys = "<Leader>o", desc = "+Session" },
   { mode = "n", keys = "<Leader>O", desc = "+Octo" },
+  { mode = "n", keys = "<Leader>t", desc = "+Toggle" },
   { mode = "n", keys = "<Leader>v", desc = "+Visits" },
 
   { mode = "x", keys = "<Leader>g", desc = "+Git" },
@@ -213,10 +214,10 @@ nmap_leader("pV", '<Cmd>Pick visit_paths cwd=""<CR>', "Visit paths all")
 -- - `<Leader>gf` - pick a modified/staged/untracked file
 -- - `<Leader>gb` - quick blame popup for the current line
 -- - `<Leader>gs` - show information at cursor (mini.git, opens a buffer)
--- - `\o`         - toggle 'mini.diff' overlay to show in-buffer unstaged changes
+-- - `,o`         - toggle 'mini.diff' overlay to show in-buffer unstaged changes
 -- - `<Leader>gd` - show unstaged changes as a patch in separate tabpage
 -- - `<Leader>gL` - show Git log of current file (workspace scope)
--- - `\b`         - toggle inline-blame virtual text per line
+-- - `,b`         - toggle inline-blame virtual text per line
 local git_log_cmd = [[Git log --pretty=format:\%h\ \%as\ │\ \%s --topo-order]]
 local git_log_buf_cmd = git_log_cmd .. " --follow -- %"
 
@@ -254,21 +255,21 @@ nmap_leader("gv", git_diff_split, "Diff side-by-side")
 
 xmap_leader("gs", "<Cmd>lua MiniGit.show_at_cursor()<CR>", "Show at selection")
 
--- Git-ish view toggles in the `\` namespace (alongside the option toggles).
--- `\b` overrides mini.basics' `\b` = background toggle.
-vim.keymap.set("n", "\\b", blame.toggle, { desc = "Toggle inline blame" })
-vim.keymap.set("n", "\\o", "<Cmd>lua MiniDiff.toggle_overlay()<CR>", { desc = "Toggle diff overlay" })
+-- Git-ish view toggles in the `,` namespace (alongside the option toggles).
+-- `,b` overrides mini.basics' `,b` = background toggle.
+vim.keymap.set("n", ",b", blame.toggle, { desc = "Toggle inline blame" })
+vim.keymap.set("n", ",o", "<Cmd>lua MiniDiff.toggle_overlay()<CR>", { desc = "Toggle diff overlay" })
 
 -- Window/list toggles. These are not in mini.basics' option-toggle set. They
--- share the `\` prefix to keep all togglable state in one namespace.
+-- share the `,` prefix to keep all togglable state in one namespace.
 local toggle_quickfix = function() vim.cmd(vim.fn.getqflist({ winid = true }).winid ~= 0 and "cclose" or "copen") end
 local toggle_loclist = function() vim.cmd(vim.fn.getloclist(0, { winid = true }).winid ~= 0 and "lclose" or "lopen") end
-vim.keymap.set("n", "\\q", toggle_quickfix, { desc = "Toggle quickfix" })
-vim.keymap.set("n", "\\Q", toggle_loclist, { desc = "Toggle loclist" })
-vim.keymap.set("n", "\\z", "<Cmd>lua MiniMisc.zoom()<CR>", { desc = "Toggle zoom" })
+vim.keymap.set("n", ",q", toggle_quickfix, { desc = "Toggle quickfix" })
+vim.keymap.set("n", ",Q", toggle_loclist, { desc = "Toggle loclist" })
+vim.keymap.set("n", ",z", "<Cmd>lua MiniMisc.zoom()<CR>", { desc = "Toggle zoom" })
 
 -- Format-on-save toggle
-vim.keymap.set("n", "\\f", function()
+vim.keymap.set("n", ",f", function()
   vim.g.disable_autoformat = not vim.g.disable_autoformat
   vim.notify("Format on save: " .. (vim.g.disable_autoformat and "off" or "on"))
 end, { desc = "Toggle format-on-save" })
@@ -323,7 +324,7 @@ nmap_leader("ow", "<Cmd>lua MiniSessions.write()<CR>", "Write current")
 
 -- O is for 'Octo' (GitHub PR reviews). `<Leader>Op` opens the PR-list picker to
 -- start a review. Once inside an octo buffer, octo's own actions also live under
--- `<Leader>O…` (remapped off `\` in plugin/40_plugins.lua so the `\` toggles stay).
+-- `<Leader>O…` (remapped off `\` in plugin/40_plugins.lua).
 nmap_leader("Op", "<Cmd>Octo pr list<CR>", "PR list")
 
 -- v is for 'Visits'. Common usage:
