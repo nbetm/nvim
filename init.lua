@@ -1,5 +1,5 @@
 -- Personal Neovim config built around mini.nvim, based on the MiniMax starter.
--- README.md has the file layout. CLAUDE.md has the tooling notes.
+-- README.md has the file layout. AGENTS.md has the tooling notes.
 
 -- ┌────────────────┐
 -- │ Plugin manager │

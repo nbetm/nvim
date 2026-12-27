@@ -14,6 +14,8 @@
 --     bg1  inactive tabline buffers, statusline (active + inactive)
 --     bg2  marked/current row, Visual (ANSI 0)
 --     bg3  borders, separators, structural trim, active tabline buffer
+--   A colour between two background steps gets a gruvbox-style suffix (bg_s, bg_h).
+--   Keep bg1..bg3 numbered as they are.
 --
 --   Washes  wash_<channel>  10% channel over bg, "this row is X" (diffs, errors, hits)
 --   Deeps   deep_<channel>  saturated darks + fg_bright, for pills / badges
